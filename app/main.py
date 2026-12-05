@@ -5,6 +5,7 @@ import logging
 
 from fastapi import FastAPI
 
+from app.api.routes import router as research_router
 from app.core.config import get_settings
 from app.db.session import check_db_health, init_db
 
@@ -27,6 +28,8 @@ app = FastAPI(
     version="0.1.0",
     lifespan=lifespan,
 )
+
+app.include_router(research_router)
 
 
 @app.get("/health", tags=["system"])

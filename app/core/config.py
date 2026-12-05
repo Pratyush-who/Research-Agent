@@ -29,11 +29,11 @@ class Settings(BaseSettings):
         default="postgresql+asyncpg://postgres:postgres@db:5432/research_agent"
     )
 
-    # LLM API
-    openai_api_key: str = Field(default="")
-    llm_model: str = Field(default="gpt-4o-mini")
-    embedding_model: str = Field(default="text-embedding-3-small")
-    embedding_dimensions: int = Field(default=1536)
+    # Gemini LLM API
+    gemini_api_key: str = Field(default="")
+    llm_model: str = Field(default="gemini-2.5-flash")
+    embedding_model: str = Field(default="models/text-embedding-004")
+    embedding_dimensions: int = Field(default=768)
 
     # Search API
     tavily_api_key: str = Field(default="")

@@ -1,10 +1,13 @@
-"""LLM and embedding client wrapper built on LangChain OpenAI."""
+"""LLM and embedding client wrapper built on LangChain Google Gemini."""
 
 from functools import lru_cache
 from typing import TypeVar
 
 from langchain_core.messages import HumanMessage, SystemMessage
-from langchain_openai import ChatOpenAI, OpenAIEmbeddings
+from langchain_google_genai import (
+    ChatGoogleGenerativeAI,
+    GoogleGenerativeAIEmbeddings,
+)
 from pydantic import BaseModel
 
 from app.core.config import Settings, get_settings
@@ -13,18 +16,19 @@ T = TypeVar("T", bound=BaseModel)
 
 
 class LLMClient:
-    """Unified async interface for text generation, structured output, and embeddings."""
+    """Unified async interface for Gemini text generation, structured output, and embeddings."""
 
     def __init__(self, settings: Settings | None = None) -> None:
         self.settings = settings or get_settings()
-        self._chat_model = ChatOpenAI(
+        api_key = self.settings.gemini_api_key or None
+        self._chat_model = ChatGoogleGenerativeAI(
             model=self.settings.llm_model,
-            api_key=self.settings.openai_api_key or None,
+            google_api_key=api_key,
             temperature=0.2,
         )
-        self._embeddings = OpenAIEmbeddings(
+        self._embeddings = GoogleGenerativeAIEmbeddings(
             model=self.settings.embedding_model,
-            api_key=self.settings.openai_api_key or None,
+            google_api_key=api_key,
         )
 
     async def generate_text(
