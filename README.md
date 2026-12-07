@@ -21,7 +21,7 @@ flowchart LR
 - **Orchestration & Memory**: LangGraph (`StateGraph` + `AsyncPostgresSaver`)
 - **Backend API**: FastAPI (async endpoints + SSE streaming)
 - **Database & Vector Store**: PostgreSQL 16 + `pgvector` (HNSW cosine index)
-- **LLM & Embeddings**: Google Gemini (`gemini-2.5-flash` / `models/text-embedding-004`) via LangChain
+- **LLM & Embeddings**: Google Gemini (`gemini-2.5-flash` / `models/gemini-embedding-001`) via LangChain
 - **Search & Extraction**: Tavily Search API, `httpx`, `trafilatura`, `BeautifulSoup4`
 - **Containers**: Docker & Docker Compose
 

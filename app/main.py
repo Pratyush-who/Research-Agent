@@ -11,6 +11,7 @@ from app.db.session import check_db_health, init_db
 
 logger = logging.getLogger(__name__)
 settings = get_settings()
+logging.basicConfig(level=getattr(logging, settings.log_level.upper(), logging.INFO))
 
 
 @asynccontextmanager

@@ -106,7 +106,6 @@ async def execute_research_session(
                 async with AsyncPostgresSaver.from_conn_string(
                     settings.sync_database_url
                 ) as checkpointer:
-                    await checkpointer.setup()
                     app_graph = build_research_graph(checkpointer=checkpointer, db=db)
                     return await app_graph.ainvoke(initial, config=config)
             else:
@@ -139,7 +138,6 @@ async def stream_research_session(
                 async with AsyncPostgresSaver.from_conn_string(
                     settings.sync_database_url
                 ) as checkpointer:
-                    await checkpointer.setup()
                     app_graph = build_research_graph(checkpointer=checkpointer, db=db)
                     async for event in app_graph.astream(
                         initial, config=config, stream_mode="updates"

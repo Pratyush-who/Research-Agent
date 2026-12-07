@@ -40,13 +40,21 @@ async def get_db() -> AsyncGenerator[AsyncSession, None]:
 
 
 async def init_db() -> None:
-    """Enable pgvector extension and create all database tables."""
+    """Enable pgvector extension, create tables, and initialize LangGraph checkpointer."""
     # Import models so SQLAlchemy registers all tables on Base.metadata
     import app.db.models  # noqa: F401
+    from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
 
     async with engine.begin() as conn:
         await conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
         await conn.run_sync(Base.metadata.create_all)
+
+    # Run checkpointer migrations outside any open SQLAlchemy transaction
+    # so CREATE INDEX CONCURRENTLY cannot deadlock on virtualxid locks.
+    async with AsyncPostgresSaver.from_conn_string(
+        settings.sync_database_url
+    ) as checkpointer:
+        await checkpointer.setup()
     logger.info("Database initialized successfully.")
 
 

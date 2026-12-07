@@ -29,6 +29,7 @@ class LLMClient:
         self._embeddings = GoogleGenerativeAIEmbeddings(
             model=self.settings.embedding_model,
             google_api_key=api_key,
+            output_dimensionality=self.settings.embedding_dimensions,
         )
 
     async def generate_text(

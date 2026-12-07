@@ -32,7 +32,7 @@ class Settings(BaseSettings):
     # Gemini LLM API
     gemini_api_key: str = Field(default="")
     llm_model: str = Field(default="gemini-2.5-flash")
-    embedding_model: str = Field(default="models/text-embedding-004")
+    embedding_model: str = Field(default="models/gemini-embedding-001")
     embedding_dimensions: int = Field(default=768)
 
     # Search API
